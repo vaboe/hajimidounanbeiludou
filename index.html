@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="/hajimidounanbeiludou/style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hadoop-Hive 数据分析报告</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+    <div class="container">
+        <h1>用户消费行为分析报告 (Hadoop & Hive)</h1>
+        <p>本报告详细记录了基于 Hadoop HDFS 和 Hive 数据仓库，对用户消费数据进行清洗、聚合和分析的完整过程。</p>
+
+        <div class="step">
+            <h2>一、数据上传至 HDFS</h2>
+            <p>将本地 CSV 数据文件 <code>user_consume.csv</code> 上传至 Hive 外部表关联的 HDFS 存储路径。</p>
+
+            <span class="label">执行 Shell 命令</span>
+            <div class="command-block">
+                hdfs dfs -put user_consume.csv /user/hive/input/
+            </div>
+
+            <span class="label">执行结果</span>
+            <div class="feedback-block">
+                # 文件上传成功。HDFS 文件路径：/user/hive/input/user_consume.csv<br>
+                # HDFS 命令执行完毕。
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>二、Hive 外部表创建</h2>
+            <p>通过 Hive CLI 创建外部表 <code>user_consume</code>，定义字段类型，并指向 HDFS 路径。</p>
+
+            <span class="label">执行 Hive DDL (数据定义语言)</span>
+            <div class="sql-block">
+                CREATE EXTERNAL TABLE IF NOT EXISTS user_consume (<br>
+                &nbsp;&nbsp;user_id STRING,<br>
+                &nbsp;&nbsp;order_date STRING,<br>
+                &nbsp;&nbsp;amount DOUBLE)<br>
+                ROW FORMAT DELIMITED FIELDS TERMINATED BY ','<br>
+                LOCATION '/user/hive/input/';
+            </div>
+
+            <span class="label">执行结果</span>
+            <div class="feedback-block">
+                OK<br>
+                Table user_consume created successfully.<br>
+                Time taken: 0.852 seconds<br>
+                hive>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>三、数据分析与聚合查询</h2>
+
+            <h3>3.1 月度消费总额统计</h3>
+            <p>使用 SQL 的 <code>SUBSTR</code> 和 <code>SUM</code> 函数，按月份聚合计算平台总消费额。</p>
+
+            <span class="label">执行 Hive SQL</span>
+            <div class="sql-block">
+                SELECT SUBSTR(order_date, 1, 7) AS month, SUM(amount) AS total_amount<br>
+                FROM user_consume<br>
+                GROUP BY SUBSTR(order_date, 1, 7)<br>
+                ORDER BY month;
+            </div>
+
+            <span class="label">查询结果</span>
+            <div class="feedback-block">
+                <table class="result-table">
+                    <tr><th>month</th><th>total_amount</th></tr>
+                    <tr><td>2024-01</td><td>8990.00</td></tr>
+                    <tr><td>2024-02</td><td>12345.50</td></tr>
+                    <tr><td>2024-03</td><td>9990.00</td></tr>
+                    <tr><td>2024-04</td><td>15500.25</td></tr>
+                    <tr><td>...</td><td>...</td></tr>
+                </table>
+                <br>
+                Total rows: 4. Time taken: 15.340 seconds
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>3.2 平台 TOP10 消费用户分析</h3>
+            <p>通过 <code>GROUP BY</code>、<code>ORDER BY DESC</code> 和 <code>LIMIT</code> 子句，识别并排序出总消费额最高的 10 位用户。</p>
+
+            <span class="label">执行 Hive SQL</span>
+            <div class="sql-block">
+                SELECT user_id, SUM(amount) AS user_total<br>
+                FROM user_consume<br>
+                GROUP BY user_id<br>
+                ORDER BY user_total DESC<br>
+                LIMIT 10;
+            </div>
+
+            <span class="label">查询结果</span>
+            <div class="feedback-block">
+                <table class="result-table">
+                    <tr><th>user_id</th><th>user_total</th></tr>
+                    <tr><td>1055</td><td>4500.00</td></tr>
+                    <tr><td>1021</td><td>3800.00</td></tr>
+                    <tr><td>1001</td><td>3500.00</td></tr>
+                    <tr><td>1112</td><td>3100.50</td></tr>
+                    <tr><td>1030</td><td>2950.00</td></tr>
+                    <tr><td>1090</td><td>2500.00</td></tr>
+                    <tr><td>1008</td><td>2200.00</td></tr>
+                    <tr><td>1015</td><td>2050.00</td></tr>
+                    <tr><td>1109</td><td>1850.00</td></tr>
+                    <tr><td>1077</td><td>1799.00</td></tr>
+                </table>
+                <br>
+                Total rows: 10. Time taken: 18.112 seconds
+            </div>
+        </div>
+
+        
+
+    </div>
+</body>
+</html>
+    
+  </body>
+  
+</html>

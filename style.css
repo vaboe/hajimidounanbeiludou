@@ -1,0 +1,87 @@
+body {
+    font-family: 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    background-color: #eef3f9; /* 浅蓝背景 */
+    color: #333;
+}
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #fff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+h1, h2 {
+    color: #0056b3; /* 深蓝色标题 */
+    border-bottom: 2px solid #4a90e2;
+    padding-bottom: 8px;
+    margin-top: 30px;
+}
+h1 {
+    text-align: center;
+    font-size: 2.2em;
+    border-bottom: 3px solid #0056b3;
+}
+.step {
+    margin-bottom: 40px;
+    border-left: 6px solid #4CAF50; /* 绿色进度条 */
+    padding-left: 20px;
+}
+/* 终端和代码块样式 */
+.command-block, .feedback-block, .sql-block {
+    color: #FFFFFF; /* 纯白色文字 */
+    padding: 18px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 1em;
+    margin-top: 15px;
+}
+.command-block {
+    background: #1c2a48; /* 深蓝色（HDFS命令） */
+}
+.sql-block {
+     background: #1f3b3d; /* 深绿色（SQL代码） */
+}
+.feedback-block {
+    background: #2a3e5c; /* 稍浅的深蓝色（反馈） */
+    color: #e0e0e0; 
+}
+/* 专门针对表格内部的样式优化 */
+.feedback-block .result-table {
+    background-color: transparent; /* 确保表格不会覆盖父级的背景 */
+}
+.feedback-block .result-table th, 
+.feedback-block .result-table td {
+    background-color: #2a3e5c; /* 继承父级的背景色 */
+    border: 1px solid #1c2a48; /* 边框更暗，增强区分度 */
+    color: #FFFFFF; /* 提高表格内容的文字到纯白色 */
+    padding: 10px 15px;
+    text-align: left;
+}
+.feedback-block .result-table th {
+    background-color: #1c2a48; /* 表头用最深的颜色 */
+    font-weight: 600;
+}
+
+
+.label {
+    display: block;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #555;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 1px;
+}
+/* 外部的表格样式（用于一般情况，但在这里被上面的 .feedback-block 覆盖） */
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    color: #333;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
